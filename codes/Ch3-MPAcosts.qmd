@@ -136,7 +136,7 @@ combined2 <-
   labs(size = "MPA Size (km²)", color = "Degree of protection", fill = "Degree of protection") + # Rename the legend title to "MPA size"
   scale_fill_manual(
     values = c(
-      "Fully protected area" = "#0072B2", 
+      "Fully protected areaa" = "#0072B2", 
       "Multi-use area" = "#E69F00")) + 
   scale_color_manual(    # changing the color of the borders for the two different categories
     values = c(
@@ -145,7 +145,7 @@ combined2 <-
   guides(color = guide_legend( override.aes = list(size=8)),  # increase the size of the legend points for protection level 
          size = guide_legend(override.aes = list(fill = "black")))  # manually changing for MPA size bubbles
 # exporting the plot as a png
-png("../Results/Combined2.png", width = 2500, height = 2300, res = 150)
+png("../Results/Figure1.png", width = 2500, height = 2300, res = 150)
 combined2
 dev.off()  
 ```
@@ -1035,7 +1035,7 @@ nmsize_pl <-
   # Labels
   labs(
     x = "Size (km²)",
-    y = "Estimated maitenance costs (US$/km² p.a.)",
+    y = "Estimated maintenance costs (US$/km² p.a.)",
     color = "Degree of protection",
     fill = "Degree of protection", 
     title = " ") +
@@ -1099,7 +1099,7 @@ tot_m <- nmsize_pl +
 # combine plots
 combined_plot <- tot_e + tot_m
 # Export the plot
-png("../Results/protection level size.png", width = 2600, height = 1400, res = 300)
+png("../Results/Figure4.png", width = 2600, height = 1400, res = 300)
 combined_plot
 dev.off()
 ```
@@ -1154,7 +1154,12 @@ neGDP_pc <-
       y = "Estimated maintenance costs (US$/km² p.a.)", 
       title = " ") + 
   coord_cartesian(clip="off") +
-  annotate("text", x = -Inf, y = Inf, label = "B", hjust = 1.7, vjust = 0, size = 5, fontface = "bold", family = 'serif')
+  labs(tag = "B") +
+theme(
+ plot.tag = element_text(family = "serif", face = "bold", size = 14,
+                         hjust = 0, vjust = 1),
+ plot.tag.position = c(0.11, 0.96),
+ plot.margin = margin(10, 10, 10, 20))
 neGDP_pc
 
 # transformed axis  
@@ -1176,7 +1181,7 @@ leGDP_pc <-
   scale_x_continuous(
     labels = label_number(scale = 1e-3), 
     limits = c(0, 90000))
-lmsize_pl
+leGDP_pc
 
 #png("../Results/maintenance GDP.png", width = 1500, height = 1200, res = 300) 
 GDP <- 
