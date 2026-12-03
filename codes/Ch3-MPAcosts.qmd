@@ -975,7 +975,6 @@ tot_e <- nesize_pl +
 #### Size per each protection level - maintenance
 
 ```{r}
-View(msubs)
 #prediction of the maintenance costs/km2 per year
 pred_draws_m <- emmeans(
   msubs.brm1,
@@ -1019,13 +1018,14 @@ nmsize_pl <-
   scale_fill_manual(values = c("Fully protected areas" = "#0072B2", "Multi-use areas" = "#E69F00")) +
   # Scientific notation for y-axis
   scale_y_continuous(
-    labels = scales::label_number(), 
-    limits = c(0, 1.e06)) +
+ labels = scales::label_number()) +
   scale_x_continuous(
-    trans = "log",  # this makes the x axis on a ln scale
-      breaks = c(1, 10, 100, 1000, 10000, 100000, 1000000),
-       labels = scales::label_log(), 
-    limits = c(1e0, 1.0e+06)) + 
+ trans = scales::log10_trans(), # this makes the x axis on a log10 scale
+ breaks = c(1, 10, 100, 1000, 10000, 100000, 1000000), # tick positions in original scale
+ labels = scales::label_log(),
+ limits = c(NA, 1e6),
+ expand = expansion(mult = 0.05)
+ ) +
   # Apply theme
   theme_bw() +
   theme(text = element_text(family = "serif"),
@@ -1036,11 +1036,17 @@ nmsize_pl <-
   labs(
     x = "Size (km²)",
     y = "Estimated maitenance costs (US$/km² p.a.)",
-    color = "Degree of protection\n (± Credible interval)",
-    fill = "Degree of protection\n (± Credible interval)", 
+    color = "Degree of protection",
+    fill = "Degree of protection", 
     title = " ") +
-  coord_cartesian(clip = "off") +
-  annotate("text", x = 1, y = Inf, label = "B", hjust = 2.8, vjust = 0.4, size = 5, fontface = "bold", family = 'serif')
+  coord_cartesian(ylim = c(0, 1e6), clip = "on") +
+  labs(tag = "B") +
+
+theme(
+ plot.tag = element_text(family = "serif", face = "bold", size = 14,
+ hjust = 0, vjust = 1),
+ plot.tag.position = c(0.10, 0.96),
+ plot.margin = margin(10, 10, 10, 20))
 nmsize_pl
 
 # plotting with an inset with log10 y axis 
@@ -1065,10 +1071,11 @@ lmsize_pl <-
     labels = scales::label_log(),
     limits = c(0, 1e7))  +
   scale_x_continuous(
-   trans = "log",  # this makes the x axis on a ln scale
-      breaks = c(1, 10, 100, 1000, 10000, 100000, 1000000),
-       labels = scales::label_log(), 
-   limits = c(1e0, 1.0e+06)) + 
+ trans = scales::log10_trans(), # this makes the x axis on a log10 scale
+ breaks = c(1, 10, 100, 1000, 10000, 100000, 1000000), # tick positions in original scale
+ labels = scales::label_log(),
+ limits = c(NA, 1e6),
+ expand = expansion(mult = 0.05))+
   theme_bw() +
   theme(text = element_text(family = "serif", size = 7), 
         axis.title = element_blank(),
